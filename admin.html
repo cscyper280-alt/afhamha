@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>لوحة إضافة الدروس</title>
+<style>body{margin:0;padding:16px;font-family:Tahoma,sans-serif;background:#f4f6fb;color:#14213d;line-height:1.8}main{max-width:520px;margin:auto}section{background:#fff;border:1px solid #dde3ef;border-radius:16px;padding:16px;margin-bottom:16px}h1,h2{margin:0 0 8px;line-height:1.5}.b{display:block;width:100%;box-sizing:border-box;text-align:center;background:#14213d;color:#fff;border:0;border-radius:12px;padding:12px;margin-top:8px;font:inherit;text-decoration:none}input,select{width:100%;box-sizing:border-box;padding:11px;margin-top:8px;border:1px solid #dde3ef;border-radius:10px;font:inherit}</style></head>
+<body><main>
+<h1>إضافة الدروس</h1>
+<p>الصفحة دي لصاحب الموقع. افتحها من Chrome وإنت داخل حسابك على GitHub.</p>
+<section><h2>ملف PDF أو فيديو صغير</h2><p>أقل من 25 ميجا. اسم الملف هو عنوان الدرس، فسمّيه قبل ما ترفعه. بعد ما تختاره دوس <bdi>Commit changes</bdi>.</p><div id="up"></div></section>
+<section><h2>فيديو طويل من يوتيوب</h2><form id="f"><select id="s" aria-label="المادة"></select><input id="t" placeholder="عنوان الدرس" required><input id="l" type="url" pattern=".*youtu.*" title="لينك يوتيوب" placeholder="لينك يوتيوب" required><button class="b">ضيف الفيديو</button></form><p>هتفتح صفحة GitHub: دوس <bdi>Commit changes</bdi> مرتين. لو المربع الكبير فاضي، الصق فيه.</p></section>
+<section><h2>مسح درس</h2><p>افتح الملف، دوس على الثلاث نقط، واختار <bdi>Delete file</bdi>.</p><a class="b" data-p="/tree/main/files">ملفاتي</a><a class="b" data-p="/tree/main/_videos">فيديوهات يوتيوب</a></section>
+<a class="b" href="./">افتح الموقع</a>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const pages = location.hostname.endsWith(".github.io");
+const repo = "https://github.com/" + (pages ? location.hostname.split(".")[0] : "cscyper280-alt") + "/" + (pages && location.pathname.split("/")[1] || "afhamha");
+for (const [id, name] of Object.entries({cs:"مهارات الحاسب", it:"تكنولوجيا المعلومات", math:"الرياضيات", mgmt:"الإدارة"})) {
+  $("up").insertAdjacentHTML("beforeend", `<a class="b" href="${repo}/upload/main/files/${id}">ارفع في ${name}</a>`);
+  $("s").add(new Option(name, id));
+}
+document.querySelectorAll("[data-p]").forEach(a => a.href = repo + a.dataset.p);
+$("f").onsubmit = async e => {
+  e.preventDefault();
+  const text = `---\nsubject: ${$("s").value}\ntitle: ${JSON.stringify($("t").value.trim())}\nlink: ${JSON.stringify($("l").value.trim())}\n---\n`;
+  try { await navigator.clipboard.writeText(text); } catch (err) {}
+  location.href = `${repo}/new/main?filename=_videos/${Date.now()}.md&value=${encodeURIComponent(text)}`;
+};
+</script>
+</body></html>

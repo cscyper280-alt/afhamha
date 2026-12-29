@@ -1,0 +1,3 @@
+---
+---
+{"files":[{% assign n = 0 %}{% for f in site.static_files %}{% if f.path contains "/files/" %}{% if n > 0 %},{% endif %}{{ f.path | jsonify }}{% assign n = 1 %}{% endif %}{% endfor %}],"videos":[{% for v in site.videos %}{% unless forloop.first %},{% endunless %}{"subject":{{ v.subject | jsonify }},"title":{{ v.title | jsonify }},"link":{{ v.link | jsonify }}}{% endfor %}]}
